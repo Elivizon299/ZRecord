@@ -1,0 +1,10 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="dev.zrecord.uidprobe">
+  <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="34" />
+  <uses-permission android:name="android.permission.RECORD_AUDIO" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+  <application android:label="ZRecord UID Probe" android:debuggable="true">
+    <activity android:name=".ProbeActivity" android:exported="true"/>
+    <service android:name=".ProbeService" android:exported="false" android:foregroundServiceType="mediaProjection"/>
+  </application>
+</manifest>

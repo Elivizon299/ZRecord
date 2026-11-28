@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    package="dev.zrecord.integration"
+    android:versionCode="3"
+    android:versionName="0.02">
+
+    <uses-sdk
+        android:minSdkVersion="28"
+        android:targetSdkVersion="32"/>
+
+    <application
+        android:label="ZRecord Integration"
+        android:allowBackup="false"
+        android:hasCode="true">
+
+        <meta-data
+            android:name="xposedmodule"
+            android:value="true"/>
+
+        <meta-data
+            android:name="xposeddescription"
+            android:value="REDMAGIC screen recorder integration"/>
+
+        <meta-data
+            android:name="xposedminversion"
+            android:value="82"/>
+
+    </application>
+</manifest>

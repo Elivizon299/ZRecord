@@ -2,15 +2,15 @@
 <manifest
     xmlns:android="http://schemas.android.com/apk/res/android"
     package="dev.zrecord.integration"
-    android:versionCode="3"
-    android:versionName="0.02">
+    android:versionCode="4"
+    android:versionName="0.03">
 
     <uses-sdk
         android:minSdkVersion="28"
         android:targetSdkVersion="32"/>
 
     <application
-        android:label="ZRecord Integration"
+        android:label="ZSound_RedMagic"
         android:allowBackup="false"
         android:hasCode="true">
 

@@ -2,10 +2,8 @@ package dev.zrecord.integration;
 
 import android.app.Application;
 import android.content.Context;
-import android.database.Cursor;
 import android.media.AudioRecord;
 import android.media.MediaRecorder;
-import android.net.Uri;
 import android.os.Process;
 import android.util.Log;
 
@@ -36,7 +34,7 @@ public class MainHook implements
     }
 
     private static void log(String msg) {
-        String line = "[v0.02]"
+        String line = "[v0.03]"
             + "[pid=" + Process.myPid() + "]"
             + "[uid=" + Process.myUid() + "] "
             + msg;
@@ -90,10 +88,7 @@ public class MainHook implements
                         log("APPLICATION ATTACHED "
                             + context.getPackageName());
 
-                        new Thread(
-                            MainHook::queryVolumes,
-                            "ZRecord-Provider"
-                        ).start();
+                        ZSoundLevels.observe(context);
                     }
                 }
             );
@@ -189,13 +184,6 @@ public class MainHook implements
                             describe(method,
                                 (AudioRecord) p.thisObject);
                         }
-
-                        if ("startRecording".equals(method)) {
-                            new Thread(
-                                MainHook::queryVolumes,
-                                "ZRecord-Provider"
-                            ).start();
-                        }
                     }
                 }
             ).size();
@@ -229,42 +217,4 @@ public class MainHook implements
         }
     }
 
-    private static void queryVolumes() {
-
-        Context ctx = context;
-
-        if (ctx == null) {
-            log("PROVIDER Context unavailable");
-            return;
-        }
-
-        Uri uri = Uri.parse(
-            "content://com.zte.zsound.provider.AppVolumeProvider");
-
-        try (Cursor c = ctx.getContentResolver()
-                .query(uri, null, null, null, null)) {
-
-            if (c == null) {
-                log("PROVIDER NULL CURSOR");
-                return;
-            }
-
-            int pkg = c.getColumnIndexOrThrow("package_name");
-            int uid = c.getColumnIndexOrThrow("uid");
-            int vol = c.getColumnIndexOrThrow("volume");
-            int dev = c.getColumnIndexOrThrow("device");
-
-            log("PROVIDER OK rows=" + c.getCount());
-
-            while (c.moveToNext()) {
-                log("VOLUME package=" + c.getString(pkg)
-                    + " uid=" + c.getInt(uid)
-                    + " gain=" + c.getDouble(vol)
-                    + " device=" + c.getInt(dev));
-            }
-
-        } catch (Throwable e) {
-            log("PROVIDER FAILED " + e);
-        }
-    }
 }

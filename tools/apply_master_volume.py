@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 
-def apply_master(samples, rate, changes, max_level):
+def apply_master(samples, rate, changes, max_level, *, quantize=True):
     """Apply a common gain to all channels, ramping over 20 ms at each change."""
     points = [(round(t * rate), level / max_level) for t, level in changes]
     if points[-1][0] >= len(samples):
@@ -22,7 +22,8 @@ def apply_master(samples, rate, changes, max_level):
         gain[start + count:end] = target
         if count:
             previous = target if end - start >= ramp_frames else gain[end - 1]
-    return np.rint(samples * gain[:, None]).astype("<i2")
+    scaled = samples * gain[:, None]
+    return np.rint(scaled).astype("<i2") if quantize else scaled
 
 
 def main():

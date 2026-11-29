@@ -34,7 +34,7 @@ public class MainHook implements
     }
 
     private static void log(String msg) {
-        String line = "[v0.03]"
+        String line = "[v0.04.2]"
             + "[pid=" + Process.myPid() + "]"
             + "[uid=" + Process.myUid() + "] "
             + msg;
@@ -123,6 +123,11 @@ public class MainHook implements
         }
 
         if (RecorderVolume.install(() -> context)) success++;
+        try {
+            PerAppRecording.install(lp.classLoader, () -> context);
+        } catch (RuntimeException | LinkageError failure) {
+            log("Split recorder hook unavailable " + failure);
+        }
         if (hookAudio("startRecording")) success++;
         if (hookAudio("stop")) success++;
         if (hookAudio("release")) success++;

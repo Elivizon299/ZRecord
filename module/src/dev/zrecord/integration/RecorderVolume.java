@@ -48,6 +48,7 @@ final class RecorderVolume {
                     int count = (Integer) call.getResult();
                     if (count <= 0) return;
                     int offset = (Integer) call.args[1];
+                    PerAppRecording.apply(call.thisObject, call.args[0], offset, count);
                     session.gain.setTarget(session.target);
                     if (call.args[0] instanceof byte[])
                         session.gain.applyLittleEndian((byte[]) call.args[0], offset, count);
@@ -61,6 +62,7 @@ final class RecorderVolume {
                 @Override protected void beforeHookedMethod(MethodHookParam call) {
                     if (volume.active != null && volume.active.record == call.thisObject) {
                         volume.active = null;
+                        PerAppRecording.release(call.thisObject);
                         volume.main.removeCallbacks(volume.poll);
                     }
                 }

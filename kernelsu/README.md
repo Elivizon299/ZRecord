@@ -1,11 +1,15 @@
-# ZSound_RedMagic · KernelSU / Zygisk port
+# ZSound_RedMagic 0.1.3 для KernelSU
 
-The stable Vector version is preserved at tag v0.04.2. This worktree separates the per-UID recording core from the package hook. The core, including PcmGain and ZSoundLevels, compiles with only Android SDK classes. The legacy Vector adapter remains buildable for comparison.
+Системный ZIP для REDMAGIC NX809J с REDMAGICOS11.5.9_GB. Использует KernelSU и работающий Zygisk. На телефоне проверен ReZygisk. Vector и LSPosed для работы этого модуля не требуются. Встроенная библиотека LSPlant служит движком ART-хуков и не устанавливает фреймворк LSPosed.
 
-The ARM64 loader probe requires a Zygisk implementation such as ReZygisk. It scopes its post-specialization callback to com.android.ztescreenshot with the expected OEM system UID. No system overlay, ART hook, audio capture, boot script, or audio modification is present in the probe. The ZIP is a loader test, not an audio release.
+## Установка
 
-Build the loader on Windows with:
+В KernelSU Manager установите ZIP. Перед перезагрузкой отключите прежний ZSound_RedMagic 0.04.2 для com.android.ztescreenshot, чтобы на одном процессе не действовали два модуля. При переносе с другого телефона сначала проверьте модель, прошивку и активный Zygisk. Установщик отклоняет незнакомую модель или сборку. Сам модуль не монтирует системные файлы.
 
-    pwsh -File kernelsu/build-windows.ps1 -Ndk <Android-NDK-root> -Output <new-output-zip>
+Записывайте экран штатной кнопкой и меняйте громкость родными ползунками ZSound. Выходной MP4 содержит одну звуковую дорожку.
 
-Next integration work: connect the existing attach/read/stop lifecycle to an ART hook backend without the Vector or LSPosed runtime, wire the master gain, verify the stock recorder on NX809J, and repeat the two-source test with only one implementation enabled.
+Для возврата к 0.04.2 отключите ZSound_RedMagic for KernelSU, снова включите прежний модуль в Vector и перезагрузитесь. Исходники 0.04.2 сохранены в теге v0.04.2.
+
+## Сборка
+
+На Windows используйте build-release-windows.ps1 с Android SDK 35, NDK 27.0.12077973 и 30.0.16248370, CMake 3.22.1 и 4.1.2 и JDK 17. Передайте пути к исходникам из DEPENDENCIES.txt и к указанному libc++ AAR. Инициализируйте вложенные подмодули DexBuilder. Хуки, адаптер и проверенные алгоритмы захвата находятся в этом репозитории. Собранный ZIP не требует старого APK или пробного приложения UID Probe.

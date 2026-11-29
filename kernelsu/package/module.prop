@@ -1,6 +1,6 @@
-id=zsound_redmagic_zygisk_probe
-name=ZSound_RedMagic Zygisk loader test
-version=0.1.0-probe
-versionCode=1
+id=zsound_redmagic_zygisk
+name=ZSound_RedMagic for KernelSU
+version=0.1.3
+versionCode=4
 author=ZRecord
-description=Checks scoped loading into the REDMAGIC screen recorder. Does not alter audio.
+description=Standalone recorder bridge for NX809J. Requires ReZygisk or compatible Zygisk.

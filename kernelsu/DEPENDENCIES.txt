@@ -1,0 +1,17 @@
+LSPlant
+https://github.com/LSPosed/LSPlant
+Revision 3a240637e621677457c202150100d3ebcab924c6
+Initialize the DexBuilder submodule and its dependencies recursively.
+The port uses the standalone ART library; it does not install the LSPosed framework.
+
+LSPosed libc++ package for the ART library
+https://repo.maven.apache.org/maven2/org/lsposed/libcxx/libcxx/30.0.16248370/libcxx-30.0.16248370.aar
+SHA-256 8bb6839964cdd5b814255c2674a9bb4a7ba5a6b2e15284c307694a571e8d5f7c
+
+Dobby for Android
+https://github.com/LSPosed/Dobby
+Revision c1da0315d7a2069bde2ab432e45d4ab6df91237a
+
+xDL
+https://github.com/hexhacking/xDL
+Revision 1e0b6254165a2ddcbd32f77a371700c69155acf8

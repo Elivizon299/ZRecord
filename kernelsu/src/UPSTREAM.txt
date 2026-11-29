@@ -1,0 +1,4 @@
+Zygisk API header
+Upstream: https://github.com/topjohnwu/zygisk-module-sample
+Revision: 8ce26128f81baaed0b969aaf7f52f886b61af4ab
+File: module/jni/zygisk.hpp

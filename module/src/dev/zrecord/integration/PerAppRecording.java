@@ -14,10 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
-import java.util.function.Supplier;
 
-import de.robv.android.xposed.XC_MethodHook;
-import de.robv.android.xposed.XposedHelpers;
 
 final class PerAppRecording {
     private static final String TAG = "ZRecordSplit";
@@ -37,29 +34,15 @@ final class PerAppRecording {
     private int[] sum = new int[0];
     private boolean closed;
 
-    static void install(ClassLoader loader, Supplier<Context> context) {
-        Class<?> capture = XposedHelpers.findClass(
-                "com.android.ztescreenshot.recordscreen.glrecord.ScreenCapture", loader);
-        XposedHelpers.findAndHookMethod(capture, "initAudioSystemRecord",
-                int.class, int.class, int.class, int.class, new XC_MethodHook() {
-            @Override protected void afterHookedMethod(MethodHookParam call) {
-                if (call.hasThrowable() || !Boolean.TRUE.equals(call.getResult())
-                        || (Integer) call.args[0] != 80) return;
-                Context ctx = context.get();
-                if (ctx == null) return;
-                try {
-                    AudioRecord original = (AudioRecord) XposedHelpers.getObjectField(
-                            call.thisObject, "mAudioSystemRecord");
-                    MediaProjection projection = (MediaProjection) XposedHelpers.getObjectField(
-                            call.thisObject, "mMediaProjection");
-                    if (original == null || projection == null || original.getChannelCount() != 1
-                            || original.getAudioFormat() != AudioFormat.ENCODING_PCM_16BIT) return;
-                    setActive(new PerAppRecording(original, projection, ctx));
-                } catch (ReflectiveOperationException | RuntimeException failure) {
-                    Log.w(TAG, "Split input unavailable", failure);
-                }
-            }
-        });
+    static void attach(AudioRecord original, MediaProjection projection, Context context) {
+        if (original == null || projection == null || context == null
+                || original.getChannelCount() != 1
+                || original.getAudioFormat() != AudioFormat.ENCODING_PCM_16BIT) return;
+        try {
+            setActive(new PerAppRecording(original, projection, context));
+        } catch (ReflectiveOperationException | RuntimeException failure) {
+            Log.w(TAG, "Split input unavailable", failure);
+        }
     }
 
     private PerAppRecording(AudioRecord original, MediaProjection projection, Context context)

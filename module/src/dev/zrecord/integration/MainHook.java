@@ -4,6 +4,7 @@ import android.app.Application;
 import android.content.Context;
 import android.media.AudioRecord;
 import android.media.MediaRecorder;
+import android.media.projection.MediaProjection;
 import android.os.Process;
 import android.util.Log;
 
@@ -124,7 +125,7 @@ public class MainHook implements
 
         if (RecorderVolume.install(() -> context)) success++;
         try {
-            PerAppRecording.install(lp.classLoader, () -> context);
+            installPerAppRecording(lp.classLoader);
         } catch (RuntimeException | LinkageError failure) {
             log("Split recorder hook unavailable " + failure);
         }
@@ -203,6 +204,23 @@ public class MainHook implements
                 + method + " " + e);
             return false;
         }
+    }
+
+    private static void installPerAppRecording(ClassLoader loader) {
+        Class<?> capture = XposedHelpers.findClass(
+                "com.android.ztescreenshot.recordscreen.glrecord.ScreenCapture", loader);
+        XposedHelpers.findAndHookMethod(capture, "initAudioSystemRecord",
+                int.class, int.class, int.class, new XC_MethodHook() {
+            @Override protected void afterHookedMethod(MethodHookParam call) {
+                if (call.hasThrowable() || !Boolean.TRUE.equals(call.getResult())
+                        || (Integer) call.args[0] != 80) return;
+                AudioRecord original = (AudioRecord) XposedHelpers.getObjectField(
+                        call.thisObject, "mAudioSystemRecord");
+                MediaProjection projection = (MediaProjection) XposedHelpers.getObjectField(
+                        call.thisObject, "mMediaProjection");
+                PerAppRecording.attach(original, projection, context);
+            }
+        });
     }
 
     private static void describe(

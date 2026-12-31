@@ -1,6 +1,6 @@
 id=zsound_redmagic_zygisk
-name=ZSound_RedMagic for KernelSU
-version=v0.4.3
-versionCode=5
+name=ZSound_RedMagic for KernelSU (compatibility test)
+version=v0.4.5
+versionCode=8
 author=ZRecord
-description=Standalone recorder bridge for NX809J. Requires ReZygisk or compatible Zygisk.
+description=Experimental capability-based compatibility precheck for Android 16 arm64. Requires ReZygisk or compatible Zygisk; stock recorder and ZSound.
